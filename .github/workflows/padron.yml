@@ -1,0 +1,22 @@
+name: Padrón RUC de SUNAT
+
+on:
+  schedule:
+    - cron: "17 8 * * 0"   # domingos 03:17 hora de Lima
+  workflow_dispatch:        # botón «Run workflow» para correrlo a mano
+
+jobs:
+  cargar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Descargar y cargar el padrón
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          DEPARTAMENTOS: ${{ vars.DEPARTAMENTOS || '12' }}
+        run: python padron.py
