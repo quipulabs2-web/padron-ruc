@@ -4,7 +4,7 @@ Cada domingo de madrugada esta tarea descarga el padrón reducido del RUC que SU
 
 ## Secretos (Settings → Secrets and variables → Actions)
 
-- `SUPABASE_URL` = `https://pwurkafsiujjkvgunzql.supabase.co`
+- `SUPABASE_URL` (opcional): si no lo creas, se usa `https://pwurkafsiujjkvgunzql.supabase.co`
 - `SUPABASE_SERVICE_KEY` = la clave secreta del proyecto. Está en Supabase, en **Project Settings → API Keys**. Usa la *secret key*, o la *service_role* en la pestaña Legacy.
 
 Esa clave da acceso completo a la base de datos. Solo va en los secretos de GitHub: no la pegues en ningún archivo ni chat.

@@ -16,7 +16,7 @@ jobs:
           python-version: "3.12"
       - name: Descargar y cargar el padrón
         env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://pwurkafsiujjkvgunzql.supabase.co' }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           DEPARTAMENTOS: ${{ vars.DEPARTAMENTOS || '12' }}
         run: python padron.py
